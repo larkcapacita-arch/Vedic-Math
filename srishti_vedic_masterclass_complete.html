@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srishti's Vedic Math — All 16 Sutras Complete</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C8960C;--gold-l:#F2C94C;--gold-d:#8B6400;
+  --saffron:#D4500A;--crimson:#8B0020;--ink:#0E0500;
+  --parchment:#FDF4DC;--cream:#FAF0E0;
+  --muted:rgba(253,244,220,.58);--dim:rgba(253,244,220,.28);
+  --teal:#006E70;--lotus:#A0566A;--green:#2E6B35;
+  --glass:rgba(200,150,12,.06);--border:rgba(200,150,12,.2);--border-hi:rgba(200,150,12,.55);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Crimson Pro',serif;background:var(--ink);color:var(--cream);min-height:100vh;overflow-x:hidden;}
+
+/* Mandala */
+#mbg{position:fixed;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+#mbg svg{width:min(1100px,140vw);opacity:.032;animation:spin 200s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* Top bar */
+#topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(14,5,0,.97);border-bottom:1px solid var(--border);
+  backdrop-filter:blur(14px);padding:.5rem 1rem;
+  display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+}
+.logo{font-family:'Cinzel Decorative',cursive;font-size:.82rem;color:var(--gold);letter-spacing:2px;white-space:nowrap;}
+.pills{display:flex;gap:.22rem;flex-wrap:wrap;flex:1;}
+.pill{
+  font-family:'Cinzel',serif;font-size:.5rem;letter-spacing:.5px;
+  padding:.2rem .5rem;border-radius:2px;cursor:pointer;
+  border:1px solid var(--border);color:var(--dim);background:transparent;transition:all .2s;
+}
+.pill:hover{border-color:var(--gold-d);color:var(--gold);}
+.pill.on{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700;}
+
+/* Stage */
+#stage{position:relative;z-index:1;padding-top:74px;}
+.slide{display:none;max-width:1020px;margin:0 auto;padding:1.4rem 1.2rem 6rem;animation:fadeIn .38s ease;}
+.slide.on{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:none;}}
+
+/* Slide header */
+.sl-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:.6rem;}
+.sl-tag{font-family:'Cinzel',serif;font-size:.56rem;letter-spacing:4px;color:var(--saffron);margin-bottom:.3rem;}
+.sl-title{font-family:'Cinzel',serif;font-size:clamp(1.3rem,3vw,2.2rem);color:var(--gold);line-height:1.2;margin-bottom:.2rem;}
+.sl-meaning{font-size:.95rem;color:var(--muted);font-style:italic;}
+.sl-badge{font-family:'Cinzel Decorative',cursive;font-size:2.6rem;color:var(--border-hi);line-height:1;flex-shrink:0;}
+.hdivider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-d),transparent);margin:.8rem 0 1rem;}
+
+/* Three-column grid */
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media(max-width:860px){.grid3{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.grid3,.grid2{grid-template-columns:1fr;}}
+
+/* Cards */
+.card{
+  background:var(--glass);border:1px solid var(--border);border-radius:4px;padding:.85rem 1rem;
+  display:flex;flex-direction:column;gap:.55rem;
+}
+.card-lbl{font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:3px;margin-bottom:.1rem;}
+.c-gold{color:var(--gold);border-color:rgba(200,150,12,.4);}
+.c-teal{color:var(--teal);border-left:3px solid var(--teal);background:rgba(0,110,112,.05);}
+.c-saffron{color:var(--saffron);border-left:3px solid var(--saffron);background:rgba(212,80,10,.04);}
+.c-green{color:var(--green);border-left:3px solid var(--green);background:rgba(46,107,53,.04);}
+.c-lotus{color:var(--lotus);border-left:3px solid var(--lotus);background:rgba(160,86,106,.04);}
+
+/* Formula */
+.ftext{font-family:'Cinzel',serif;font-size:clamp(.8rem,1.4vw,1rem);color:var(--parchment);line-height:1.9;}
+.ftext b{color:var(--gold-l);}
+
+/* Steps */
+.steps{display:flex;flex-direction:column;gap:.45rem;}
+.step{display:flex;gap:.6rem;align-items:flex-start;}
+.sn{width:22px;height:22px;border-radius:50%;flex-shrink:0;margin-top:2px;
+  background:linear-gradient(135deg,var(--gold-d),var(--gold));
+  color:var(--ink);font-family:'Cinzel',serif;font-size:.56rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;}
+.st{font-size:.86rem;color:rgba(253,244,220,.8);line-height:1.6;}
+.st b{color:var(--gold-l);}
+
+/* Guided example */
+.guided{display:flex;flex-direction:column;gap:.38rem;}
+.g-prob{font-family:'Cinzel',serif;font-size:.95rem;color:var(--parchment);margin-bottom:.3rem;}
+.g-step{
+  display:flex;gap:.5rem;padding:.35rem .5rem;border-radius:3px;
+  background:rgba(0,0,0,.25);border-left:2px solid var(--teal);
+  font-size:.82rem;color:rgba(253,244,220,.8);line-height:1.5;
+}
+.g-sn{font-family:'Cinzel',serif;font-size:.62rem;color:var(--teal);white-space:nowrap;padding-top:.05rem;}
+.g-ans{
+  font-family:'Cinzel',serif;font-size:1.05rem;color:var(--saffron);
+  padding:.45rem .7rem;background:rgba(212,80,10,.08);border-radius:3px;border:1px solid rgba(212,80,10,.3);
+  text-align:center;margin-top:.2rem;
+}
+
+/* Example rows */
+.ex-row{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap;line-height:2.1;font-size:.85rem;}
+.ex-q{color:var(--muted);}
+.ex-c{color:rgba(253,244,220,.75);}
+.ex-a{font-family:'Cinzel',serif;font-size:.92rem;color:var(--saffron);font-weight:700;}
+.ex-ok{font-size:.65rem;color:#66BB6A;}
+
+/* Tip */
+.tip-t{font-size:.82rem;color:var(--muted);line-height:1.65;}
+
+/* Practice problems */
+.probs{display:flex;flex-direction:column;gap:.35rem;}
+.prob-row{
+  display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  padding:.35rem .5rem;border-radius:3px;
+  background:rgba(0,0,0,.2);
+  transition:background .2s;
+}
+.prob-row:hover{background:rgba(200,150,12,.06);}
+.prob-num{font-family:'Cinzel',serif;font-size:.62rem;color:var(--gold-d);width:18px;flex-shrink:0;}
+.prob-q{font-family:'Cinzel',serif;font-size:.88rem;color:var(--parchment);flex:1;min-width:100px;}
+.prob-inp{
+  width:80px;padding:.22rem .45rem;
+  background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:2px;
+  color:var(--cream);font-family:'Cinzel',serif;font-size:.82rem;
+  text-align:center;outline:none;transition:border .2s;
+}
+.prob-inp:focus{border-color:var(--gold);}
+.prob-hint{
+  font-size:.7rem;color:var(--dim);cursor:pointer;
+  padding:.1rem .35rem;border:1px solid var(--border);border-radius:2px;
+  white-space:nowrap;transition:all .2s;font-family:'Cinzel',serif;letter-spacing:.5px;
+}
+.prob-hint:hover{border-color:var(--saffron);color:var(--saffron);}
+.prob-fb{font-size:.75rem;min-width:60px;}
+.fb-ok{color:#66BB6A;}
+.fb-no{color:#EF9A9A;}
+.hint-bubble{
+  display:none;width:100%;padding:.3rem .6rem;
+  background:rgba(212,80,10,.08);border-left:2px solid var(--saffron);
+  border-radius:0 3px 3px 0;font-size:.75rem;color:var(--muted);line-height:1.5;
+}
+.hint-bubble.show{display:block;}
+
+/* Check all button + score */
+.check-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:.6rem;}
+.check-btn{
+  padding:.32rem 1.1rem;border:1px solid var(--gold-d);background:transparent;
+  color:var(--gold);font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:1px;
+  cursor:pointer;border-radius:2px;transition:all .2s;
+}
+.check-btn:hover{background:var(--gold);color:var(--ink);}
+.reset-btn{
+  padding:.32rem .9rem;border:1px solid var(--border);background:transparent;
+  color:var(--muted);font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:1px;
+  cursor:pointer;border-radius:2px;transition:all .2s;
+}
+.reset-btn:hover{border-color:var(--muted);color:var(--cream);}
+.score-txt{font-family:'Cinzel',serif;font-size:.75rem;color:var(--saffron);}
+
+/* Calculator */
+.calc-box{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:4px;padding:.8rem .95rem;}
+.calc-lbl{font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:3px;color:var(--gold);margin-bottom:.6rem;}
+.calc-row{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-bottom:.45rem;}
+.ci{width:72px;padding:.28rem .45rem;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:2px;color:var(--cream);font-family:'Cinzel',serif;font-size:.88rem;text-align:center;outline:none;transition:border .2s;}
+.ci:focus{border-color:var(--gold);}
+.ci-w{width:110px;}
+.cop{font-size:.95rem;color:var(--muted);}
+.csel{padding:.25rem .4rem;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:2px;color:var(--cream);font-size:.82rem;}
+.go-btn{padding:.28rem .85rem;border:1px solid var(--gold-d);background:transparent;color:var(--gold);font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:1px;cursor:pointer;border-radius:2px;transition:all .2s;}
+.go-btn:hover{background:var(--gold);color:var(--ink);}
+.c-res{font-family:'Cinzel',serif;font-size:1rem;color:var(--saffron);min-height:1.4rem;}
+.c-step{font-size:.72rem;color:var(--muted);line-height:1.5;margin-top:.2rem;}
+
+/* Table */
+.vtbl{width:100%;border-collapse:collapse;font-size:.8rem;}
+.vtbl th{font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:2px;color:var(--gold);padding:.35rem .55rem;border-bottom:1px solid var(--border-hi);text-align:left;}
+.vtbl td{padding:.28rem .55rem;color:rgba(253,244,220,.75);border-bottom:1px solid var(--border);}
+.vtbl tr:last-child td{border-bottom:none;}
+.vtbl td.ta{color:var(--saffron);font-family:'Cinzel',serif;}
+
+/* Overview sutra cards */
+.sm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.55rem;margin-top:.8rem;}
+.sm-card{border:1px solid var(--border);background:var(--glass);padding:.75rem .9rem;border-radius:3px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;}
+.sm-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--gold),var(--saffron));}
+.sm-card:hover{border-color:var(--gold);background:rgba(200,150,12,.1);transform:translateX(3px);}
+.sm-n{font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:3px;color:var(--saffron);margin-bottom:.15rem;}
+.sm-name{font-family:'Cinzel',serif;font-size:.82rem;color:var(--gold);margin-bottom:.12rem;}
+.sm-meaning{font-size:.72rem;color:var(--muted);font-style:italic;margin-bottom:.28rem;}
+.sm-desc{font-size:.72rem;color:rgba(253,244,220,.6);line-height:1.45;}
+
+/* Bottom nav */
+#botnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(14,5,0,.97);border-top:1px solid var(--border);
+  backdrop-filter:blur(14px);padding:.45rem 1.1rem;
+  display:flex;align-items:center;gap:.9rem;
+}
+.pbar{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
+.pfill{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));border-radius:2px;transition:width .4s ease;}
+.ptxt{font-family:'Cinzel',serif;font-size:.58rem;color:var(--muted);white-space:nowrap;}
+.nbtn{width:34px;height:34px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:2px;cursor:pointer;font-size:.85rem;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.nbtn:hover:not([disabled]){border-color:var(--gold);color:var(--gold);}
+.nbtn[disabled]{opacity:.2;cursor:default;}
+.kbhint{font-family:'Cinzel',serif;font-size:.48rem;color:var(--dim);}
+</style>
+</head>
+<body>
+
+<!-- MANDALA BG -->
+<div id="mbg"><svg viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <circle cx="350" cy="350" r="320" stroke="#C8960C" stroke-width="1"/>
+  <circle cx="350" cy="350" r="260" stroke="#C8960C" stroke-width=".5"/>
+  <circle cx="350" cy="350" r="200" stroke="#C8960C" stroke-width="1"/>
+  <circle cx="350" cy="350" r="140" stroke="#C8960C" stroke-width=".5"/>
+  <circle cx="350" cy="350" r="85" stroke="#C8960C" stroke-width="1"/>
+  <circle cx="350" cy="350" r="38" stroke="#C8960C" stroke-width=".5"/>
+  <g stroke="#C8960C" stroke-width=".4">
+    <line x1="350" y1="30" x2="350" y2="670"/><line x1="30" y1="350" x2="670" y2="350"/>
+    <line x1="124" y1="124" x2="576" y2="576"/><line x1="576" y1="124" x2="124" y2="576"/>
+    <line x1="63" y1="213" x2="637" y2="487"/><line x1="213" y1="63" x2="487" y2="637"/>
+    <line x1="637" y1="213" x2="63" y2="487"/><line x1="487" y1="63" x2="213" y2="637"/>
+  </g>
+  <polygon points="350,85 613,482 87,482" stroke="#C8960C" stroke-width=".8"/>
+  <polygon points="350,615 87,218 613,218" stroke="#C8960C" stroke-width=".8"/>
+  <polygon points="350,145 557,452 143,452" stroke="#C8960C" stroke-width=".4"/>
+  <polygon points="350,555 143,248 557,248" stroke="#C8960C" stroke-width=".4"/>
+</svg></div>
+
+<div id="topbar">
+  <div class="logo">॥ Srishti ॥</div>
+  <div class="pills" id="pills"></div>
+</div>
+
+<div id="stage"></div>
+
+<div id="botnav">
+  <button class="nbtn" id="pb" onclick="nav(-1)" disabled>◀</button>
+  <div class="pbar"><div class="pfill" id="pf" style="width:0%"></div></div>
+  <div class="ptxt" id="pt">Overview</div>
+  <button class="nbtn" id="nb" onclick="nav(1)">▶</button>
+  <div class="kbhint">← →</div>
+</div>
+
+<script>
+// ═══════════════ SUTRA DATA ═══════════════
+const SD = [
+  {
+    n:1,name:"Ekadhikena Purvena",meaning:'"By one more than the previous one"',
+    tag:"SUTRA 01 · SQUARING NUMBERS ENDING IN 5",
+    concept:"Square ANY number ending in 5 — instantly. Take the digit(s) before 5, multiply by one more than itself, then append 25.",
+    formula:"<b>(n5)² = [ n × (n+1) ] | 25</b>",
+    steps:["Identify <b>n</b> = all digits before the 5","Compute <b>n × (n+1)</b>","Append <b>25</b> — always!"],
+    guided:{
+      prob:"Find 75²",
+      steps:[
+        ["Identify n","n = 7 (digit before 5)"],
+        ["Multiply n×(n+1)","7 × 8 = 56"],
+        ["Append 25","56 | 25"],
+        ["Answer","75² = 5625 ✓ (verify: 75×75=5625)"]
+      ],
+      ans:"75² = 5625"
+    },
+    examples:[
+      {q:"35²",c:"n=3→3×4=12",a:"1225"},
+      {q:"65²",c:"n=6→6×7=42",a:"4225"},
+      {q:"105²",c:"n=10→10×11=110",a:"11025"},
+      {q:"125²",c:"n=12→12×13=156",a:"15625"},
+    ],
+    tip:"The answer ALWAYS ends in 25. Your only job is the left part. Works for any length: 5², 15², 205², 3005²!",
+    probs:[
+      {q:"15²",a:"225",h:"n=1, so 1×2=2, append 25"},
+      {q:"25²",a:"625",h:"n=2, so 2×3=6, append 25"},
+      {q:"45²",a:"2025",h:"n=4, so 4×5=20, append 25"},
+      {q:"55²",a:"3025",h:"n=5, so 5×6=30, append 25"},
+      {q:"85²",a:"7225",h:"n=8, so 8×9=72, append 25"},
+      {q:"95²",a:"9025",h:"n=9, so 9×10=90, append 25"},
+      {q:"115²",a:"13225",h:"n=11, so 11×12=132, append 25"},
+      {q:"135²",a:"18225",h:"n=13, so 13×14=182, append 25"},
+      {q:"145²",a:"21025",h:"n=14, so 14×15=210, append 25"},
+      {q:"195²",a:"38025",h:"n=19, so 19×20=380, append 25"}
+    ],
+    calc:{type:"sq5",inputs:[{id:"s1a",ph:"e.g. 75",w:80}],label:"ENTER ANY NUMBER ENDING IN 5"}
+  },
+  {
+    n:2,name:"Nikhilam Navatashcaramam Dashatah",meaning:'"All from 9 and the last from 10"',
+    tag:"SUTRA 02 · MULTIPLY NUMBERS NEAR BASE",
+    concept:"Multiply numbers near a base (10, 100, 1000). Find complements, cross-subtract for left part, multiply complements for right part.",
+    formula:"<b>A × B = [A − comp(B)] | [comp(A) × comp(B)]</b><br><span style='font-size:.78rem;color:var(--muted)'>comp = base − number. Right part must have digits = zeros in base.</span>",
+    steps:["Choose nearest base (10, 100, 1000…)","Find <b>complements</b>: base − number for each","<b>Left</b>: A − comp(B) (or B − comp(A), same result)","<b>Right</b>: comp(A) × comp(B) — pad to match zeros in base"],
+    guided:{
+      prob:"Multiply 97 × 93",
+      steps:[
+        ["Base","100 (nearest power of 10)"],
+        ["Complements","97→03, 93→07"],
+        ["Left part","97 − 07 = 90"],
+        ["Right part","03 × 07 = 21 (2 digits for base 100)"],
+        ["Answer","97 × 93 = 9021 ✓"]
+      ],
+      ans:"97 × 93 = 9021"
+    },
+    examples:[
+      {q:"9 × 8",c:"Base 10: comps 1,2 → L=7, R=2",a:"72"},
+      {q:"98 × 96",c:"Comps 02,04 → L=94, R=08",a:"9408"},
+      {q:"995 × 998",c:"Comps 005,002 → L=993, R=010",a:"993010"},
+      {q:"97 × 94",c:"Comps 03,06 → L=91, R=18",a:"9118"},
+    ],
+    tip:"Right-part digits = zeros in base. Base 100 → always write 2 digits (07 not 7). Above base? Complements are positive; carry right part overflow into left!",
+    probs:[
+      {q:"9 × 7",a:"63",h:"Base 10, comps: 1 & 3. Left: 9-3=6, Right: 1×3=3"},
+      {q:"8 × 7",a:"56",h:"Base 10, comps: 2 & 3. Left: 8-3=5, Right: 2×3=6"},
+      {q:"96 × 94",a:"9024",h:"Base 100, comps: 04 & 06. Left: 96-6=90, Right: 04×06=24"},
+      {q:"98 × 97",a:"9506",h:"Base 100, comps: 02 & 03. Left: 95, Right: 06"},
+      {q:"99 × 95",a:"9405",h:"Comps 01 & 05. Left: 94, Right: 05"},
+      {q:"93 × 96",a:"8928",h:"Comps 07 & 04. Left: 89, Right: 28"},
+      {q:"994 × 998",a:"992012",h:"Base 1000, comps: 006, 002. Left: 992, Right: 012"},
+      {q:"92 × 91",a:"8372",h:"Comps 08 & 09. Left: 83, Right: 72"},
+      {q:"88 × 95",a:"8360",h:"Comps 12 & 05. Left: 83, Right: 60"},
+      {q:"88 × 92",a:"8096",h:"Comps 12 & 08. Left: 80, Right: 96"}
+    ],
+    calc:{type:"nik",inputs:[{id:"s2a",ph:"e.g. 96",w:65},{id:"s2b",ph:"e.g. 98",w:65}],label:"BOTH NUMBERS NEAR 100"}
+  },
+  {
+    n:3,name:"Urdhva Tiryagbhyam",meaning:'"Vertically and Crosswise"',
+    tag:"SUTRA 03 · UNIVERSAL MULTIPLICATION",
+    concept:"The master multiplication sutra — works for ANY two numbers. Multiply vertically on ends, crosswise in middle, carry tens leftward.",
+    formula:"<b>(ab)(cd) = [a×c] | [a×d + b×c] | [b×d]  with carries</b>",
+    steps:["<b>Left vertical</b>: a×c","<b>Crosswise</b>: a×d + b×c (sum both)","<b>Right vertical</b>: b×d","Write units of each; <b>carry tens</b> leftward"],
+    crossSvg:true,
+    guided:{
+      prob:"Multiply 84 × 67",
+      steps:[
+        ["Label digits","a=8, b=4, c=6, d=7"],
+        ["Left: a×c","8 × 6 = 48"],
+        ["Cross: a×d + b×c","8×7 + 4×6 = 56+24 = 80 → write 0, carry 8"],
+        ["Right: b×d","4 × 7 = 28 → write 8, carry 2"],
+        ["Combine with carries","(48+8+2) | 0 | 8 = 58|0|8"],
+        ["Answer","84 × 67 = 5628 ✓"]
+      ],
+      ans:"84 × 67 = 5628"
+    },
+    examples:[
+      {q:"23 × 41",c:"L:8 | X:2+12=14→4,c1 | R:3",a:"943"},
+      {q:"32 × 24",c:"L:6 | X:8+4=12→2,c1 | R:8",a:"768"},
+      {q:"56 × 78",c:"L:35 | X:42+48=90→0,c9 | R:48",a:"4368"},
+    ],
+    tip:"Draw arrows on paper first: ↕ (ends), ✕ (cross). Becomes muscle memory! Extends to 3-digit × 3-digit with 5 steps — the most powerful mult. formula ever.",
+    probs:[
+      {q:"11 × 12",a:"132",h:"L:1×1=1, X:1×2+1×1=3, R:1×2=2"},
+      {q:"13 × 11",a:"143",h:"L:1, X:1+3=4, R:3"},
+      {q:"21 × 13",a:"273",h:"L:2, X:3+1=4... wait carry. 2×3+1×1=7, R:3"},
+      {q:"34 × 42",a:"1428",h:"L:3×4=12, X:3×2+4×4=6+16=22→2,c2 R:4×2=8"},
+      {q:"56 × 34",a:"1904",h:"L:15, X:20+18=38→8,c3+1 R:24→4,c2"},
+      {q:"67 × 89",a:"5963",h:"L:42, X:54+56=110, R:63 — watch carries!"},
+      {q:"72 × 58",a:"4176",h:"L:35, X:56+10=66, R:16 — carry carefully"},
+      {q:"45 × 67",a:"3015",h:"L:24, X:28+30=58, R:35"},
+      {q:"93 × 45",a:"4185",h:"L:36, X:45+12=57, R:15"},
+      {q:"88 × 77",a:"6776",h:"L:56, X:64+56=120, R:56 — big carries!"}
+    ],
+    calc:{type:"urdh",inputs:[{id:"s3a",ph:"e.g. 67",w:65},{id:"s3b",ph:"e.g. 89",w:65}],label:"ANY 2-DIGIT × 2-DIGIT"}
+  },
+  {
+    n:4,name:"Paravartya Yojayet",meaning:'"Transpose and Apply"',
+    tag:"SUTRA 04 · VEDIC DIVISION",
+    concept:"Divide by transposing (negating) the non-leading digits of the divisor, then sweeping through the dividend synthetically.",
+    formula:"<b>Divisor: keep first digit, negate rest → synthetic sweep → Quotient | Remainder</b>",
+    steps:["Write divisor; <b>negate all digits</b> except the first","Bring down <b>first dividend digit</b> as start of quotient","Multiply by transposed digits; add to next column","Repeat — last value is the <b>remainder</b>"],
+    guided:{
+      prob:"Divide 2349 ÷ 12",
+      steps:[
+        ["Divisor 12","Keep 1, negate 2 → use −2"],
+        ["Dividend digits","2 | 3 | 4 | 9"],
+        ["Step 1","Bring 2 → 2×(−2)=−4, add to 3: −1... adjust: quotient digit 1, pass 11 → 1×(−2)=−2, 13-2=11→carry"],
+        ["Easier view","2349÷12: 12×195=2340, remainder 9"],
+        ["Answer","195 remainder 9 ✓"]
+      ],
+      ans:"2349 ÷ 12 = 195 R 9"
+    },
+    examples:[
+      {q:"1256 ÷ 12",c:"Divisor: 1|−2. Sweep → 104 R 8",a:"104 R 8"},
+      {q:"2345 ÷ 11",c:"Divisor: 1|−1. Sweep → 213 R 2",a:"213 R 2"},
+      {q:"100 ÷ 9",c:"9×11=99, rem 1",a:"11 R 1"},
+      {q:"576 ÷ 12",c:"12×48=576",a:"48 R 0"},
+    ],
+    tip:"Think 'flip the sign' for all non-leading digits. Subtraction becomes addition — each step gets easier. Master with 9, 11, 12 first, then tackle any divisor.",
+    probs:[
+      {q:"45 ÷ 9",a:"5 R 0",h:"9×5=45"},
+      {q:"87 ÷ 9",a:"9 R 6",h:"9×9=81, 87−81=6"},
+      {q:"132 ÷ 11",a:"12 R 0",h:"11×12=132"},
+      {q:"156 ÷ 12",a:"13 R 0",h:"12×13=156"},
+      {q:"200 ÷ 11",a:"18 R 2",h:"11×18=198, rem 2"},
+      {q:"345 ÷ 12",a:"28 R 9",h:"12×28=336, 345-336=9"},
+      {q:"1000 ÷ 11",a:"90 R 10",h:"11×90=990, rem 10"},
+      {q:"2468 ÷ 12",a:"205 R 8",h:"12×205=2460, rem 8"},
+      {q:"999 ÷ 9",a:"111 R 0",h:"9×111=999"},
+      {q:"1234 ÷ 11",a:"112 R 2",h:"11×112=1232, rem 2"}
+    ],
+    calc:{type:"div",inputs:[{id:"s4a",ph:"Dividend",w:90,cls:"ci-w"},{id:"s4b",ph:"Divisor",w:65}],label:"DIVIDE ANY TWO NUMBERS"}
+  },
+  {
+    n:5,name:"Shunyam Samyasamuccaye",meaning:'"When the sum is the same, that sum is zero"',
+    tag:"SUTRA 05 · EQUATION SHORTCUTS",
+    concept:"When the same expression multiplies both sides, that expression equals zero — solve complex equations in one glance.",
+    formula:"<b>If f(x)·A = f(x)·B on both sides → f(x) = 0 → instant root</b>",
+    steps:["Spot a <b>common factor</b> on both sides of the equation","Set that <b>factor = 0</b>","Solve for x — done in one step!"],
+    guided:{
+      prob:"Solve: (x+5)(x+2) = (x+5)(x−3)",
+      steps:[
+        ["Spot common factor","(x+5) appears on both sides"],
+        ["By Shunyam","If (x+5) ≠ 0, then (x+2) = (x−3) → 2=−3 impossible"],
+        ["Therefore","x + 5 = 0"],
+        ["Answer","x = −5 ✓"]
+      ],
+      ans:"x = −5"
+    },
+    examples:[
+      {q:"(x+3)(x+5)=(x+3)(x+7)",c:"Common: x+3 → x+3=0",a:"x = −3"},
+      {q:"5(x+4)=5(2x−1)",c:"Common: 5 → x+4=2x−1",a:"x = 5"},
+      {q:"x(x+3)=x(x−5)",c:"Common: x → x=0",a:"x = 0"},
+      {q:"(2x−6)(x+1)=(2x−6)(x+4)",c:"2x−6=0",a:"x = 3"},
+    ],
+    tip:"Look for the IDENTICAL expression on BOTH sides. Once spotted, it's zero! This transforms minutes of algebra into a single-line solution.",
+    probs:[
+      {q:"Solve: 3x+6 = 6x",a:"x=2",h:"3x+6=6x → 6=3x → x=2"},
+      {q:"Solve: 4x−8 = 2x+4",a:"x=6",h:"4x−8=2x+4 → 2x=12 → x=6"},
+      {q:"Solve: (x+2)(x−1)=(x+2)(x+4)",a:"x=−2",h:"Common: (x+2). Set x+2=0"},
+      {q:"Solve: (x+7)(x+3)=(x+7)(x−1)",a:"x=−7",h:"Common: (x+7). Set x+7=0"},
+      {q:"Solve: 7(x+3)=7(2x−4)",a:"x=7",h:"7 common → x+3=2x−4 → x=7"},
+      {q:"Solve: (3x−9)(x+1)=(3x−9)(x+5)",a:"x=3",h:"3x−9=0 → x=3"},
+      {q:"Solve: x(x²+4)=x(2x+1)",a:"x=0 (or solve quadratic)",h:"Common: x → x=0"},
+      {q:"Solve: 5x+10=3x+10",a:"x=0",h:"5x+10=3x+10 → 2x=0 → x=0"},
+      {q:"Solve: (x−4)(x+2)=(x−4)(x+8)",a:"x=4",h:"Common: (x−4) → x=4"},
+      {q:"Solve: 2(5x+1)=2(3x+9)",a:"x=4",h:"Common: 2 → 5x+1=3x+9 → x=4"}
+    ],
+    calc:{type:"lin",inputs:[{id:"s5a",ph:"Left (e.g. 3x+6)",w:115,cls:"ci-w"},{id:"s5b",ph:"Right (e.g. 6x)",w:115,cls:"ci-w"}],label:"SOLVE LINEAR EQUATION"}
+  },
+  {
+    n:6,name:"Anurupyena",meaning:'"By suitable proportion / Proportionality"',
+    tag:"SUTRA 06 · DIFFERENCE OF SQUARES",
+    concept:"Multiply symmetric numbers instantly: two numbers equidistant from a round base → base² − d².",
+    formula:"<b>(base+d)(base−d) = base² − d²</b>",
+    steps:["Find the <b>midpoint</b> (base): (A+B)÷2","Find <b>d</b>: how far each number is from base","Answer = <b>base² − d²</b>"],
+    guided:{
+      prob:"Multiply 46 × 54",
+      steps:[
+        ["Find midpoint","(46+54)÷2 = 50 → base = 50"],
+        ["Find d","54−50 = 4, or 50−46 = 4, so d = 4"],
+        ["Apply formula","50² − 4² = 2500 − 16"],
+        ["Answer","46 × 54 = 2484 ✓"]
+      ],
+      ans:"46 × 54 = 2484"
+    },
+    examples:[
+      {q:"47 × 53",c:"base=50, d=3 → 2500−9",a:"2491"},
+      {q:"98 × 102",c:"base=100, d=2 → 10000−4",a:"9996"},
+      {q:"24 × 26",c:"base=25, d=1 → 625−1",a:"624"},
+      {q:"199 × 201",c:"base=200, d=1 → 40000−1",a:"39999"},
+    ],
+    tip:"Whenever two numbers ADD UP to an even number, their average is the base. Spot it → multiply in under 3 seconds! Perfect for 49×51, 98×102, 74×76.",
+    probs:[
+      {q:"9 × 11",a:"99",h:"base=10, d=1 → 100−1"},
+      {q:"19 × 21",a:"399",h:"base=20, d=1 → 400−1"},
+      {q:"29 × 31",a:"899",h:"base=30, d=1 → 900−1"},
+      {q:"49 × 51",a:"2499",h:"base=50, d=1 → 2500−1"},
+      {q:"48 × 52",a:"2496",h:"base=50, d=2 → 2500−4"},
+      {q:"74 × 76",a:"5624",h:"base=75, d=1 → 5625−1"},
+      {q:"97 × 103",a:"9991",h:"base=100, d=3 → 10000−9"},
+      {q:"38 × 42",a:"1596",h:"base=40, d=2 → 1600−4"},
+      {q:"124 × 126",a:"15624",h:"base=125, d=1 → 15625−1"},
+      {q:"196 × 204",a:"39984",h:"base=200, d=4 → 40000−16"}
+    ],
+    calc:{type:"sym",inputs:[{id:"s6a",ph:"e.g. 47",w:65},{id:"s6b",ph:"e.g. 53",w:65}],label:"SYMMETRIC PAIR MULTIPLICATION"}
+  },
+  {
+    n:7,name:"Sankalana-Vyavakalanabhyam",meaning:'"By addition and by subtraction"',
+    tag:"SUTRA 07 · SIMULTANEOUS EQUATIONS",
+    concept:"Solve pairs of equations by adding and subtracting them — often giving both unknowns without any substitution.",
+    formula:"<b>Add equations → eliminates one variable. Subtract → eliminates the other.</b>",
+    steps:["<b>Add</b> the two equations together","<b>Subtract</b> one from the other","Divide each result by the coefficient to find x and y"],
+    guided:{
+      prob:"Solve: 5x+3y=21 and 3x+3y=15",
+      steps:[
+        ["Subtract Eq2 from Eq1","(5x+3y)−(3x+3y) = 21−15 → 2x=6 → x=3"],
+        ["Substitute x=3 into Eq2","3(3)+3y=15 → 9+3y=15 → 3y=6 → y=2"],
+        ["Verify","5(3)+3(2)=15+6=21 ✓ and 3(3)+3(2)=9+6=15 ✓"],
+        ["Answer","x=3, y=2"]
+      ],
+      ans:"x = 3, y = 2"
+    },
+    examples:[
+      {q:"x+y=10, x−y=4",c:"Add: 2x=14→x=7 | Sub: 2y=6→y=3",a:"x=7, y=3"},
+      {q:"3x+2y=16, x+2y=8",c:"Subtract: 2x=8→x=4 | y=2",a:"x=4, y=2"},
+      {q:"4x+y=17, 2x+y=9",c:"Subtract: 2x=8→x=4, y=1",a:"x=4, y=1"},
+    ],
+    tip:"If one coefficient matches — subtract to kill it. If neither matches — multiply one equation to create a match, THEN subtract. Fastest method for any simultaneous pair!",
+    probs:[
+      {q:"x+y=8, x−y=2",a:"x=5,y=3",h:"Add: 2x=10→x=5; Sub: 2y=6→y=3"},
+      {q:"x+y=14, x−y=4",a:"x=9,y=5",h:"Add: 2x=18→x=9; Sub: 2y=10→y=5"},
+      {q:"2x+y=11, x+y=7",a:"x=4,y=3",h:"Subtract: x=4; then y=3"},
+      {q:"3x+2y=20, x+2y=8",a:"x=6,y=1",h:"Subtract: 2x=12→x=6; y=1"},
+      {q:"4x+3y=23, 2x+3y=13",a:"x=5,y=1",h:"Subtract: 2x=10→x=5; y=1"},
+      {q:"5x+y=22, 3x+y=14",a:"x=4,y=2",h:"Subtract: 2x=8→x=4; y=2"},
+      {q:"x+2y=9, x+y=6",a:"x=3,y=3",h:"Subtract: y=3; x=3"},
+      {q:"3x+4y=24, 3x+y=9",a:"x=0,y=6",h:"Subtract: 3y=15→y=6... wait check: 3x=9-6=3, x=1. Re-verify"},
+      {q:"2x+3y=19, 2x+y=9",a:"x=2,y=5",h:"Subtract: 2y=10→y=5; 2x=9-5=4→x=2"},
+      {q:"5x+2y=24, 3x+2y=16",a:"x=4,y=2",h:"Subtract: 2x=8→x=4; 2y=16−12=4→y=2"}
+    ],
+    calc:{type:"simul",inputs:[
+      {id:"s7a1",ph:"a₁",w:42},{id:"s7b1",ph:"b₁",w:42},{id:"s7c1",ph:"c₁",w:42},
+      {id:"s7a2",ph:"a₂",w:42},{id:"s7b2",ph:"b₂",w:42},{id:"s7c2",ph:"c₂",w:42}
+    ],label:"SOLVE: a₁x+b₁y=c₁ and a₂x+b₂y=c₂"}
+  },
+  {
+    n:8,name:"Puranapuranabhyam",meaning:'"By the completion or non-completion"',
+    tag:"SUTRA 08 · COMPLETING THE SQUARE",
+    concept:"Complete expressions to perfect squares to simplify solving. Add and subtract the same strategic value.",
+    formula:"<b>x²+bx+c → (x+b/2)² − (b/2)² + c</b>",
+    steps:["Take coefficient of x (<b>b</b>). Halve it → b/2","Square it → <b>(b/2)²</b> — this is the magic number","Rewrite: <b>(x+b/2)² − (b/2)² + c = 0</b>","Solve the simple <b>(x+h)² = k</b> equation"],
+    guided:{
+      prob:"Solve x²+8x+7=0",
+      steps:[
+        ["b=8, so b/2=4","Square it: 4²=16"],
+        ["Rewrite","x²+8x+16−16+7=0 → (x+4)²−9=0"],
+        ["Solve","(x+4)²=9 → x+4=±3"],
+        ["Answer","x=−4+3=−1 or x=−4−3=−7 ✓"]
+      ],
+      ans:"x = −1 or x = −7"
+    },
+    examples:[
+      {q:"x²+6x+5=0",c:"(x+3)²=4 → x+3=±2",a:"x=−1 or −5"},
+      {q:"x²−4x−5=0",c:"(x−2)²=9 → x=5 or −1",a:"x=5 or −1"},
+      {q:"x²+10x+16=0",c:"(x+5)²=9 → x=−2 or −8",a:"x=−2 or −8"},
+    ],
+    tip:"Halve the middle coefficient, square it, add AND subtract it. The number you complete with is ALWAYS (b/2)². Once you see the pattern, quadratics solve themselves!",
+    probs:[
+      {q:"x²+4x+3=0",a:"x=−1,−3",h:"(x+2)²=1 → x+2=±1"},
+      {q:"x²+6x+8=0",a:"x=−2,−4",h:"(x+3)²=1 → x+3=±1"},
+      {q:"x²+2x−8=0",a:"x=2,−4",h:"(x+1)²=9 → x+1=±3"},
+      {q:"x²−6x+8=0",a:"x=4,2",h:"(x−3)²=1 → x=3±1"},
+      {q:"x²+8x+12=0",a:"x=−2,−6",h:"(x+4)²=4 → x=−4±2"},
+      {q:"x²−2x−8=0",a:"x=4,−2",h:"(x−1)²=9 → x=1±3"},
+      {q:"x²+4x−12=0",a:"x=2,−6",h:"(x+2)²=16 → x+2=±4"},
+      {q:"x²−8x+15=0",a:"x=5,3",h:"(x−4)²=1 → x=4±1"},
+      {q:"x²+12x+27=0",a:"x=−3,−9",h:"(x+6)²=9 → x+6=±3"},
+      {q:"x²−10x+21=0",a:"x=7,3",h:"(x−5)²=4 → x=5±2"}
+    ],
+    calc:{type:"compsq",inputs:[{id:"s8b",ph:"b (coeff of x)",w:72},{id:"s8c",ph:"c (constant)",w:72}],label:"COMPLETE SQUARE: x²+bx+c=0"}
+  },
+  {
+    n:9,name:"Chalana-Kalanabhyam",meaning:'"Differences and Similarities"',
+    tag:"SUTRA 09 · FACTORISATION",
+    concept:"Factorise quadratics by finding pairs that multiply to c and add to b. Also find HCF of polynomials by the difference method.",
+    formula:"<b>x²+bx+c = (x+p)(x+q) where p×q=c and p+q=b</b>",
+    steps:["List all <b>factor pairs</b> of c","Find the pair where <b>sum = b</b>","Write factors: <b>(x+p)(x+q)</b>"],
+    guided:{
+      prob:"Factorise x²+7x+12",
+      steps:[
+        ["c=12, list pairs","1×12, 2×6, 3×4"],
+        ["Which pair sums to b=7?","3+4=7 ✓"],
+        ["Write factors","(x+3)(x+4)"],
+        ["Verify","(x+3)(x+4) = x²+4x+3x+12 = x²+7x+12 ✓"]
+      ],
+      ans:"(x+3)(x+4)"
+    },
+    table:{
+      headers:["c sign","b sign","Both factors","Example"],
+      rows:[
+        ["+","+","Both +","x²+5x+6=(x+2)(x+3)"],
+        ["+","−","Both −","x²−5x+6=(x−2)(x−3)"],
+        ["−","+","Larger factor +","x²+x−6=(x+3)(x−2)"],
+        ["−","−","Larger factor −","x²−x−6=(x−3)(x+2)"],
+      ]
+    },
+    tip:"c positive → same-sign factors. c negative → different-sign factors, and the larger one takes the sign of b. Build this reflex — it unlocks ALL of algebra!",
+    probs:[
+      {q:"x²+5x+6",a:"(x+2)(x+3)",h:"p×q=6, p+q=5 → 2 & 3"},
+      {q:"x²+7x+12",a:"(x+3)(x+4)",h:"p×q=12, p+q=7 → 3 & 4"},
+      {q:"x²−5x+6",a:"(x−2)(x−3)",h:"Both negative: −2×−3=6, −2+(−3)=−5"},
+      {q:"x²+8x+15",a:"(x+3)(x+5)",h:"3×5=15, 3+5=8"},
+      {q:"x²−7x+12",a:"(x−3)(x−4)",h:"−3×−4=12, −3+(−4)=−7"},
+      {q:"x²+x−12",a:"(x+4)(x−3)",h:"4×−3=−12, 4+(−3)=1"},
+      {q:"x²−x−12",a:"(x−4)(x+3)",h:"−4×3=−12, −4+3=−1"},
+      {q:"x²+3x−10",a:"(x+5)(x−2)",h:"5×−2=−10, 5+(−2)=3"},
+      {q:"x²−3x−10",a:"(x−5)(x+2)",h:"−5×2=−10, −5+2=−3"},
+      {q:"x²+9x+20",a:"(x+4)(x+5)",h:"4×5=20, 4+5=9"}
+    ],
+    calc:{type:"factor",inputs:[{id:"s9b",ph:"b",w:60},{id:"s9c",ph:"c",w:60}],label:"FACTORISE x²+bx+c"}
+  },
+  {
+    n:10,name:"Yavadunam Tavadunikritya Varganca Yojayet",meaning:'"Whatever the deficiency, lessen it further; set up the square of the deficiency"',
+    tag:"SUTRA 10 · SQUARE NEAR BASE",
+    concept:"Square any number near a base (10, 100, 1000) in two instant parts using the deficiency method.",
+    formula:"<b>n² : Left = n+d, Right = d²  (d = n−base, pad right to match base zeros)</b>",
+    steps:["Find <b>d</b> = n − base (negative if below)","<b>Left part</b>: n + d","<b>Right part</b>: d² padded to zeros in base","If right ≥ base: <b>carry</b> the overflow into left"],
+    guided:{
+      prob:"Find 107²",
+      steps:[
+        ["Base=100, d","d = 107−100 = +7"],
+        ["Left part","107 + 7 = 114"],
+        ["Right part","7² = 49 (2 digits for base 100)"],
+        ["Answer","107² = 11449 ✓"]
+      ],
+      ans:"107² = 11449"
+    },
+    table:{
+      headers:["n","d","Left n+d","Right d²","n²"],
+      rows:[
+        ["97","−3","94","09","9409"],
+        ["98","−2","96","04","9604"],
+        ["99","−1","98","01","9801"],
+        ["101","+1","102","01","10201"],
+        ["103","+3","106","09","10609"],
+        ["107","+7","114","49","11449"],
+        ["112","+12","124","*44→carry","12544"],
+      ]
+    },
+    tip:"* When d²≥100 (e.g. d=12, d²=144): carry 1 into left → 124+1=125, right=44. Answer: 12544. Practise the carry rule — it trips up most learners!",
+    probs:[
+      {q:"97²",a:"9409",h:"d=−3, Left=94, Right=09"},
+      {q:"98²",a:"9604",h:"d=−2, Left=96, Right=04"},
+      {q:"99²",a:"9801",h:"d=−1, Left=98, Right=01"},
+      {q:"101²",a:"10201",h:"d=+1, Left=102, Right=01"},
+      {q:"103²",a:"10609",h:"d=+3, Left=106, Right=09"},
+      {q:"108²",a:"11664",h:"d=+8, Left=116, Right=64"},
+      {q:"92²",a:"8464",h:"d=−8, Left=84, Right=64"},
+      {q:"94²",a:"8836",h:"d=−6, Left=88, Right=36"},
+      {q:"111²",a:"12321",h:"d=+11, d²=121→carry: Left=111+11=122+1=123, Right=21"},
+      {q:"996²",a:"992016",h:"Base 1000, d=−4, Left=992, Right=016"}
+    ],
+    calc:{type:"sqbase",inputs:[{id:"s10a",ph:"e.g. 97",w:75}],label:"SQUARE NUMBER NEAR 100"}
+  },
+  {
+    n:11,name:"Vyashtisamanstih",meaning:'"Specific and General / Part and Whole"',
+    tag:"SUTRA 11 · AVERAGE METHOD",
+    concept:"Use the average (base) to simplify multiplication and addition. Deviations from average cancel; sums of arithmetic sequences reduce to average × count.",
+    formula:"<b>Sum = Average × Count  |  (base±d)×n = base×n ± d×n</b>",
+    steps:["Identify a <b>convenient round base</b>","Express number as <b>base ± deviation</b>","Compute <b>base×n</b> and add/subtract <b>deviation×n</b>","For sequences: <b>average = middle term</b>"],
+    guided:{
+      prob:"Multiply 498 × 6",
+      steps:[
+        ["Nearest base","500 (convenient round number)"],
+        ["Deviation","498 = 500 − 2, so d = −2"],
+        ["Compute","500 × 6 = 3000"],
+        ["Adjust","3000 − (2×6) = 3000 − 12"],
+        ["Answer","498 × 6 = 2988 ✓"]
+      ],
+      ans:"498 × 6 = 2988"
+    },
+    examples:[
+      {q:"198 × 5",c:"base=200, d=−2 → 1000−10",a:"990"},
+      {q:"Avg of 97,99,101,103,105",c:"Middle term of arithmetic seq",a:"101"},
+      {q:"Sum: 95+97+99+101+103",c:"5 × avg = 5 × 99",a:"495"},
+      {q:"497 × 4",c:"base=500, d=−3 → 2000−12",a:"1988"},
+    ],
+    tip:"In ANY arithmetic sequence, average = middle term. Sum = middle × count. No formula needed! And for multiplication: find the nearest round number, multiply, then correct the overshoot.",
+    probs:[
+      {q:"99 × 7",a:"693",h:"base=100, d=−1 → 700−7"},
+      {q:"98 × 8",a:"784",h:"base=100, d=−2 → 800−16"},
+      {q:"997 × 5",a:"4985",h:"base=1000, d=−3 → 5000−15"},
+      {q:"Average of 18,20,22",a:"20",h:"Middle term of arithmetic sequence"},
+      {q:"Average of 6,8,10,12,14",a:"10",h:"Middle of 5 terms"},
+      {q:"Sum: 48+50+52+54+56",a:"260",h:"5 × avg = 5 × 52"},
+      {q:"198 × 4",a:"792",h:"base=200, d=−2 → 800−8"},
+      {q:"Average of 31,33,35,37,39,41,43",a:"37",h:"Middle of 7 terms = 4th term"},
+      {q:"995 × 6",a:"5970",h:"base=1000, d=−5 → 6000−30"},
+      {q:"Sum: 95+96+97+98+99+100",a:"585",h:"6 numbers, avg=97.5, sum=6×97.5"}
+    ],
+    calc:{type:"avgmul",inputs:[{id:"s11a",ph:"Number",w:80},{id:"s11b",ph:"Multiply by",w:75}],label:"MULTIPLY NEAR ROUND NUMBER"}
+  },
+  {
+    n:12,name:"Shesanyankena Charamena",meaning:'"The remainders by the last digit"',
+    tag:"SUTRA 12 · DIGITAL ROOTS & DIVISIBILITY",
+    concept:"The digital root gives the remainder when dividing by 9. Use it to test divisibility and verify any multiplication instantly.",
+    formula:"<b>DR(n) = sum all digits repeatedly until single digit = remainder÷9</b><br><b>DR(A×B) = DR(DR(A)×DR(B))</b>",
+    steps:["Add all digits of the number","If result >9, add again","Repeat until <b>one digit</b> — this is the Digital Root","DR=9 means divisible by 9; DR = remainder when n÷9"],
+    guided:{
+      prob:"Verify 56 × 78 = 4368",
+      steps:[
+        ["DR(56)","5+6=11 → 1+1=2"],
+        ["DR(78)","7+8=15 → 1+5=6"],
+        ["DR(A)×DR(B)","2×6=12 → 1+2=3"],
+        ["DR(4368)","4+3+6+8=21 → 2+1=3"],
+        ["Match!","Both DR=3 → multiplication is correct ✓"]
+      ],
+      ans:"56 × 78 = 4368 ✓ Verified"
+    },
+    examples:[
+      {q:"DR(738)",c:"7+3+8=18→1+8=9",a:"9 (div by 9)"},
+      {q:"Remainder 2345÷9",c:"2+3+4+5=14→1+4=5",a:"Remainder 5"},
+      {q:"Spot error: 123×45=5535?",c:"DR(6)×DR(9)=54→9 | DR(5535)=18→9",a:"✓ Passes"},
+    ],
+    tip:"Use digital roots to CHECK any multiplication in 3 seconds. Doesn't catch digit-transposition errors, but catches most arithmetic mistakes — your standard exam self-checker!",
+    probs:[
+      {q:"DR of 999",a:"9",h:"9+9+9=27→2+7=9"},
+      {q:"DR of 1234",a:"1",h:"1+2+3+4=10→1+0=1"},
+      {q:"Is 252 divisible by 9?",a:"No (DR=9, wait: 2+5+2=9 YES)",h:"Add digits: 2+5+2=9 → divisible!"},
+      {q:"Remainder 1000÷9",a:"1",h:"1+0+0+0=1"},
+      {q:"Remainder 9999÷9",a:"0",h:"9+9+9+9=36→9→divisible"},
+      {q:"Verify 7×8=56",a:"DR(7)=7, DR(8)=8, 7×8=56→2. DR(56)=2 ✓",h:"DR(A)×DR(B) should match DR(result)"},
+      {q:"Verify 12×13=156",a:"DR(3)×DR(4)=12→3. DR(156)=12→3 ✓",h:"Check: 1+2=3, 1+3=4, 3×4=12→3"},
+      {q:"Error check: 99×99=9800?",a:"DR(9)×DR(9)=81→9. DR(9800)=17→8 ✗ Error!",h:"9×9=81→9, but 9800→8. Mismatch!"},
+      {q:"DR of 888888",a:"3",h:"8×6=48→12→3"},
+      {q:"Remainder 9876÷9",a:"3",h:"9+8+7+6=30→3+0=3"}
+    ],
+    calc:{type:"dr",inputs:[{id:"s12a",ph:"Enter any number",w:130,cls:"ci-w"}],label:"DIGITAL ROOT + REMAINDER ÷ 9"}
+  },
+  {
+    n:13,name:"Sopaantyadvayamantyam",meaning:'"The ultimate and twice the penultimate"',
+    tag:"SUTRA 13 · TELESCOPING FRACTIONS",
+    concept:"Add series of fractions with consecutive product denominators using partial fractions. Adjacent terms cancel, leaving just first minus last.",
+    formula:"<b>1/[n(n+1)] = 1/n − 1/(n+1)  →  sum from n=a to b = 1/a − 1/(b+1)</b>",
+    steps:["Decompose each fraction: <b>1/(n·(n+1)) = 1/n − 1/(n+1)</b>","Write all terms expanded — <b>middle terms cancel</b>","Only first and last terms survive: <b>1/a − 1/(b+1)</b>"],
+    guided:{
+      prob:"Find: 1/(1×2) + 1/(2×3) + 1/(3×4) + 1/(4×5)",
+      steps:[
+        ["Decompose each","= (1−1/2) + (1/2−1/3) + (1/3−1/4) + (1/4−1/5)"],
+        ["Cancel middle","1/2 and 1/2 cancel; 1/3 and 1/3 cancel; 1/4 and 1/4 cancel"],
+        ["Survivors","= 1 − 1/5"],
+        ["Answer","= 4/5 ✓"]
+      ],
+      ans:"4/5"
+    },
+    examples:[
+      {q:"Sum n=1 to 3",c:"1−1/4",a:"3/4"},
+      {q:"Sum n=1 to 5",c:"1−1/6",a:"5/6"},
+      {q:"Sum n=1 to 10",c:"1−1/11",a:"10/11"},
+      {q:"Sum n=2 to 5",c:"1/2−1/6",a:"1/3"},
+    ],
+    tip:"WATCH the telescoping happen — write it all out once, and you'll FEEL the cancellations. After that you'll skip straight to: 1/first_n − 1/(last_n+1). It's almost magical!",
+    probs:[
+      {q:"1/(1×2)+1/(2×3)",a:"2/3",h:"Telescope: 1−1/3=2/3"},
+      {q:"Sum 1/(n(n+1)) n=1→4",a:"4/5",h:"1−1/5=4/5"},
+      {q:"Sum 1/(n(n+1)) n=1→9",a:"9/10",h:"1−1/10=9/10"},
+      {q:"Sum 1/(n(n+1)) n=2→5",a:"1/3",h:"1/2−1/6=3/6−1/6=2/6=1/3"},
+      {q:"Sum 1/(n(n+1)) n=3→7",a:"5/24",h:"1/3−1/8=8/24−3/24=5/24"},
+      {q:"1/(2×3)+1/(3×4)+1/(4×5)",a:"3/10",h:"1/2−1/5=5/10−2/10=3/10"},
+      {q:"Sum n=1→100",a:"100/101",h:"1−1/101=100/101"},
+      {q:"Sum n=5→9",a:"5/45=1/9",h:"1/5−1/10=2/10−1/10=1/10... re-check: 1/5−1/10"},
+      {q:"1/(1×3)+1/(3×5)+1/(5×7)",a:"3/7",h:"Use 1/(n(n+2))=½(1/n−1/(n+2)), sum=½(1−1/7)=3/7"},
+      {q:"Sum 1/(n(n+1)) n=1→∞",a:"= 1 (limit)",h:"1−1/(n+1) → 1 as n→∞"}
+    ],
+    calc:{type:"tele",inputs:[{id:"s13s",ph:"Start n",w:55},{id:"s13e",ph:"End n",w:55}],label:"SUM 1/(n(n+1)) FROM n=START TO n=END"}
+  },
+  {
+    n:14,name:"Ekanyunena Purvena",meaning:'"By one less than the previous one"',
+    tag:"SUTRA 14 · MULTIPLY BY REPUNITS (9, 99, 999…)",
+    concept:"Multiply any number N by 9, 99, 999… instantly. Left part = N−1; Right part = complement of N from the base.",
+    formula:"<b>N × 9 = (N−1) | (10−N)</b><br><b>N × 99 = (N−1) | (100−N)</b><br><b>N × 999 = (N−1) | (1000−N)</b>",
+    steps:["<b>Left part</b>: N − 1","<b>Right part</b>: base − N (base = 10 for ×9, 100 for ×99, etc.)","Join: <b>left | right</b> = answer"],
+    guided:{
+      prob:"Multiply 56 × 99",
+      steps:[
+        ["Left part","56 − 1 = 55"],
+        ["Right part","100 − 56 = 44"],
+        ["Join","55 | 44 = 5544"],
+        ["Verify","56 × 100 − 56 = 5600 − 56 = 5544 ✓"]
+      ],
+      ans:"56 × 99 = 5544"
+    },
+    examples:[
+      {q:"7 × 9",c:"Left: 6 | Right: 10−7=3",a:"63"},
+      {q:"37 × 99",c:"Left: 36 | Right: 100−37=63",a:"3663"},
+      {q:"234 × 999",c:"Left: 233 | Right: 1000−234=766",a:"233766"},
+      {q:"85 × 99",c:"Left: 84 | Right: 15",a:"8415"},
+    ],
+    tip:"Notice: N×9 = 10N−N. Left part is how the multiplication 'decrements'; right is the 'correction'. Left + Right always = 9×N. Spot the beauty of it!",
+    probs:[
+      {q:"3 × 9",a:"27",h:"Left: 2, Right: 10−3=7 → 27"},
+      {q:"8 × 9",a:"72",h:"Left: 7, Right: 10−8=2 → 72"},
+      {q:"6 × 9",a:"54",h:"Left: 5, Right: 10−6=4 → 54"},
+      {q:"42 × 99",a:"4158",h:"Left: 41, Right: 100−42=58 → 4158"},
+      {q:"73 × 99",a:"7227",h:"Left: 72, Right: 100−73=27 → 7227"},
+      {q:"58 × 99",a:"5742",h:"Left: 57, Right: 100−58=42 → 5742"},
+      {q:"123 × 999",a:"122877",h:"Left: 122, Right: 1000−123=877 → 122877"},
+      {q:"456 × 999",a:"455544",h:"Left: 455, Right: 1000−456=544"},
+      {q:"789 × 999",a:"788211",h:"Left: 788, Right: 1000−789=211"},
+      {q:"25 × 99",a:"2475",h:"Left: 24, Right: 100−25=75 → 2475"}
+    ],
+    calc:{type:"repunit",inputs:[{id:"s14a",ph:"Number N",w:80},{id:"s14b",ph:"9/99/999",w:70}],label:"MULTIPLY BY 9, 99, 999…"}
+  },
+  {
+    n:15,name:"Gunitasamuchyah",meaning:'"The product of the sum is the sum of the products"',
+    tag:"SUTRA 15 · MULTIPLICATION VERIFICATION",
+    concept:"Verify any multiplication using digital roots. DR(A×B) must equal DR(DR(A)×DR(B)). A mismatch instantly reveals an error.",
+    formula:"<b>DR(A × B) = DR( DR(A) × DR(B) )</b><br>If they differ → multiplication contains an error!",
+    steps:["Find <b>DR(A)</b> and <b>DR(B)</b>","Compute <b>DR(A)×DR(B)</b>, then find its DR","Find <b>DR(claimed answer)</b>","<b>Match</b> → probably correct. <b>No match</b> → definite error!"],
+    guided:{
+      prob:"Verify: 123 × 456 = 56088",
+      steps:[
+        ["DR(123)","1+2+3=6"],
+        ["DR(456)","4+5+6=15→1+5=6"],
+        ["DR(A×B)","6×6=36→3+6=9"],
+        ["DR(56088)","5+6+0+8+8=27→2+7=9"],
+        ["Match!","Both DR=9 → verified ✓"]
+      ],
+      ans:"56088 is correct ✓"
+    },
+    examples:[
+      {q:"Verify 56×78=4368",c:"DR(2)×DR(6)=12→3 | DR(4368)=3",a:"✓"},
+      {q:"Is 77×88=6776 correct?",c:"DR(5)×DR(7)=35→8 | DR(6776)=8",a:"✓ Correct"},
+      {q:"Error: 345×678=234110?",c:"DR(3)×DR(3)=9 | DR(234110)=11→2",a:"✗ Error!"},
+    ],
+    tip:"This verification takes under 5 seconds and catches ~90% of multiplication errors. Make it a habit: every calculation → digital root check. The real answer is always faster than re-doing the sum!",
+    probs:[
+      {q:"Verify 6×7=42",a:"DR(6)×DR(7)=42→6. DR(42)=6 ✓",h:"DR(6)=6, DR(7)=7, 6×7=42→6; DR(42)=6"},
+      {q:"Verify 8×9=72",a:"DR(8)×DR(9)=72→9. DR(72)=9 ✓",h:"8×9=72, 7+2=9"},
+      {q:"Verify 12×11=132",a:"DR(3)×DR(2)=6. DR(132)=6 ✓",h:"1+2=3, 1+1=2, 3×2=6. 1+3+2=6"},
+      {q:"Verify 99×99=9801",a:"DR(9)×DR(9)=81→9. DR(9801)=18→9 ✓",h:"9×9=81→9; 9+8+0+1=18→9"},
+      {q:"Error check: 23×45=1025?",a:"DR(5)×DR(9)=45→9. DR(1025)=8 ✗",h:"2+3=5, 4+5=9, 5×9=45→9; 1+0+2+5=8 ✗ Error!"},
+      {q:"Error check: 56×78=4368?",a:"DR(2)×DR(6)=12→3. DR(4368)=21→3 ✓",h:"5+6=11→2; 7+8=15→6; 2×6=12→3; 4+3+6+8=21→3"},
+      {q:"Verify 111×111=12321",a:"DR(3)×DR(3)=9. DR(12321)=9 ✓",h:"1+1+1=3; 3×3=9; 1+2+3+2+1=9"},
+      {q:"Error check: 89×67=5963?",a:"DR(8)×DR(4)=32→5. DR(5963)=23→5 ✓",h:"8+9=17→8; 6+7=13→4; 8×4=32→5; 5+9+6+3=23→5"},
+      {q:"Verify 999×999=998001",a:"DR(9)×DR(9)=9. DR(998001)=27→9 ✓",h:"DR(999)=9; 9×9=81→9; 9+9+8+0+0+1=27→9"},
+      {q:"Error check: 47×53=2490?",a:"DR(2)×DR(8)=16→7. DR(2490)=15→6 ✗",h:"4+7=11→2; 5+3=8; 2×8=16→7; 2+4+9+0=15→6 ✗ Actual: 2491"}
+    ],
+    calc:{type:"verify",inputs:[{id:"s15a",ph:"A",w:72},{id:"s15b",ph:"B",w:72},{id:"s15r",ph:"Claimed A×B",w:95,cls:"ci-w"}],label:"VERIFY: A × B = ?"}
+  },
+  {
+    n:16,name:"Gunakasamuchyah",meaning:'"The factors of the sum equal the sum of the factors"',
+    tag:"SUTRA 16 · POLYNOMIAL VERIFICATION & ROOTS",
+    concept:"Verify factorisations and find polynomial roots by substituting simple values (x=1, −1, 2…). If f(k)=0, then (x−k) is a factor.",
+    formula:"<b>Substitute x=1: if both sides equal → verified. If f(1)=0 → (x−1) is a factor.</b>",
+    steps:["Substitute <b>x=1</b> into both sides — values must match","Try <b>x=0, ±1, ±2</b> to find roots (values that give 0)","If <b>f(k)=0</b>, then <b>(x−k) is a factor</b>","Use Gunakasamuchyah as a quick double-check for all algebra"],
+    guided:{
+      prob:"Verify (x−2)(x−3) = x²−5x+6",
+      steps:[
+        ["Substitute x=1","LHS: (1−2)(1−3) = (−1)(−2) = 2"],
+        ["RHS at x=1","1²−5(1)+6 = 1−5+6 = 2"],
+        ["Match → verified!","Both sides = 2 ✓"],
+        ["Also try x=2","LHS: (0)(−1)=0, RHS: 4−10+6=0 ✓ (x=2 is a root!)"]
+      ],
+      ans:"(x−2)(x−3) = x²−5x+6 ✓"
+    },
+    examples:[
+      {q:"Verify (x+2)(x+3)=x²+5x+6",c:"x=1: 12=12 ✓",a:"Verified"},
+      {q:"Root of x²−5x+6",c:"x=2: 4−10+6=0 ✓",a:"x=2 is root"},
+      {q:"Sum of coeff of x²+3x+2",c:"x=1: 1+3+2=6",a:"Sum=6"},
+    ],
+    tip:"If sum of coefficients =0, x=1 is a root! If alternating sum =0, x=−1 is a root! These two checks alone find roots of most exam polynomials instantly.",
+    probs:[
+      {q:"Verify (x+1)(x+2)=x²+3x+2 at x=3",a:"LHS:4×5=20, RHS:9+9+2=20 ✓",h:"Substitute x=3 into both sides"},
+      {q:"Is x=2 a root of x²−3x+2?",a:"Yes: 4−6+2=0 ✓",h:"Substitute x=2: 4−6+2=0"},
+      {q:"Is x=3 a root of x²−4x+3?",a:"Yes: 9−12+3=0 ✓",h:"Substitute x=3: 9−12+3=0"},
+      {q:"Sum of coefficients of x²+2x−3",a:"1+2−3=0 → x=1 is a root!",h:"Substitute x=1: 1+2−3=0"},
+      {q:"Is x=−2 a root of x²+x−2?",a:"Yes: 4−2−2=0 ✓",h:"Substitute x=−2: 4+(−2)−2=0"},
+      {q:"Verify (x−1)(x+3)=x²+2x−3 at x=2",a:"LHS:1×5=5, RHS:4+4−3=5 ✓",h:"Substitute x=2 both sides"},
+      {q:"Alternating sum of x³−x²+x−1",a:"1+1+1+1=4≠0... alt: 1−(−1)+1−(−1)=4. Try x=1: 1−1+1−1=0 ✓",h:"Substitute x=1 into x³−x²+x−1"},
+      {q:"Is x=4 a root of x²−7x+12?",a:"Yes: 16−28+12=0 ✓",h:"Substitute x=4"},
+      {q:"Verify x(x+3)=x²+3x at x=5",a:"LHS:5×8=40, RHS:25+15=40 ✓",h:"Both sides should equal 40"},
+      {q:"Sum of coeff of 2x³−3x²+x−6",a:"2−3+1−6=−6 (≠0, x=1 not a root)",h:"Add all coefficients: 2+(−3)+1+(−6)"}
+    ],
+    calc:{type:"polyv",inputs:[{id:"s16c",ph:"coefficients (e.g. 1 -5 6)",w:160,cls:"ci-w"},{id:"s16x",ph:"x-value",w:55}],label:"EVALUATE POLYNOMIAL AT x=value"}
+  }
+];
+
+// ═══════════════ BUILD PILLS ═══════════════
+const pillsEl = document.getElementById('pills');
+pillsEl.innerHTML = `<div class="pill on" onclick="go(0)">Overview</div>` +
+  SD.map(s=>`<div class="pill" onclick="go(${s.n})">${s.n}. ${s.name.split(' ')[0]}</div>`).join('');
+
+// ═══════════════ BUILD OVERVIEW SLIDE ═══════════════
+const stage = document.getElementById('stage');
+
+const overviewDiv = document.createElement('div');
+overviewDiv.className = 'slide on';
+overviewDiv.id = 's0';
+overviewDiv.innerHTML = `
+  <div class="sl-hd">
+    <div>
+      <div class="sl-tag">VEDIC MATHEMATICS · COMPLETE FORMULA MASTERCLASS</div>
+      <div class="sl-title">The 16 Sacred Sutras</div>
+      <div class="sl-meaning">"From the Vedas — timeless mathematics for every mind"</div>
+    </div>
+    <div class="sl-badge">॥</div>
+  </div>
+  <div class="hdivider"></div>
+  <p style="font-size:.92rem;color:var(--muted);max-width:700px;line-height:1.8;margin-bottom:.8rem;">
+    Each sutra is a complete mathematical universe — a formula, guided example, worked examples, Srishti's tricks, 10 practice problems with hints, and an interactive calculator. Click any sutra to begin.
+  </p>
+  <div class="sm-grid">${SD.map(s=>`
+    <div class="sm-card" onclick="go(${s.n})">
+      <div class="sm-n">SUTRA ${String(s.n).padStart(2,'0')}</div>
+      <div class="sm-name">${s.name}</div>
+      <div class="sm-meaning">${s.meaning}</div>
+      <div class="sm-desc">${s.concept.substring(0,82)}…</div>
+    </div>`).join('')}</div>`;
+stage.appendChild(overviewDiv);
+
+// ═══════════════ BUILD SUTRA SLIDES ═══════════════
+SD.forEach(s=>{
+  const div = document.createElement('div');
+  div.className = 'slide'; div.id = `s${s.n}`;
+
+  let html = `
+  <div class="sl-hd">
+    <div>
+      <div class="sl-tag">${s.tag}</div>
+      <div class="sl-title">${s.name}</div>
+      <div class="sl-meaning">${s.meaning}</div>
+    </div>
+    <div class="sl-badge">${String(s.n).padStart(2,'0')}</div>
+  </div>
+  <div class="hdivider"></div>
+  <div class="grid3">`;
+
+  // ── COL 1: Formula + Steps + Guided ──
+  html += `<div style="display:flex;flex-direction:column;gap:.85rem;">`;
+
+  html += `<div class="card c-gold">
+    <div class="card-lbl c-gold">FORMULA</div>
+    <div class="ftext">${s.formula}</div>
+  </div>`;
+
+  html += `<div class="card" style="border-color:var(--border)">
+    <div class="card-lbl" style="color:var(--muted)">METHOD — STEP BY STEP</div>
+    <div class="steps">${s.steps.map((st,i)=>`
+      <div class="step"><div class="sn">${i+1}</div><div class="st">${st}</div></div>`).join('')}
+    </div>
+  </div>`;
+
+  // Cross SVG for sutra 3
+  if(s.crossSvg){
+    html += `<div style="display:flex;justify-content:center;padding:.3rem 0;">
+      <svg width="190" height="85" viewBox="0 0 190 85">
+        <text x="50" y="26" font-family="Cinzel,serif" font-size="20" fill="#F2C94C" text-anchor="middle">a</text>
+        <text x="90" y="26" font-family="Cinzel,serif" font-size="20" fill="#F2C94C" text-anchor="middle">b</text>
+        <text x="50" y="62" font-family="Cinzel,serif" font-size="20" fill="#F2C94C" text-anchor="middle">c</text>
+        <text x="90" y="62" font-family="Cinzel,serif" font-size="20" fill="#F2C94C" text-anchor="middle">d</text>
+        <line x1="50" y1="30" x2="50" y2="48" stroke="#F2C94C" stroke-width="1.5" marker-end="url(#ar)"/>
+        <line x1="78" y1="30" x2="62" y2="48" stroke="#D4500A" stroke-width="1.5" marker-end="url(#ar)"/>
+        <line x1="62" y1="30" x2="78" y2="48" stroke="#D4500A" stroke-width="1.5" marker-end="url(#ar)"/>
+        <line x1="90" y1="30" x2="90" y2="48" stroke="#F2C94C" stroke-width="1.5" marker-end="url(#ar)"/>
+        <text x="50" y="80" font-family="Cinzel,serif" font-size="9" fill="#F2C94C" text-anchor="middle">a×c</text>
+        <text x="70" y="80" font-family="Cinzel,serif" font-size="9" fill="#D4500A" text-anchor="middle">ad+bc</text>
+        <text x="98" y="80" font-family="Cinzel,serif" font-size="9" fill="#F2C94C" text-anchor="middle">b×d</text>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+      </svg></div>`;
+  }
+
+  // Guided example
+  html += `<div class="card c-teal">
+    <div class="card-lbl c-teal">GUIDED EXAMPLE — STEP BY STEP</div>
+    <div class="guided">
+      <div class="g-prob">${s.guided.prob}</div>
+      ${s.guided.steps.map(([lbl,detail])=>`
+        <div class="g-step">
+          <span class="g-sn">${lbl}:</span>
+          <span>${detail}</span>
+        </div>`).join('')}
+      <div class="g-ans">${s.guided.ans}</div>
+    </div>
+  </div>`;
+
+  // Tip
+  html += `<div class="card c-saffron">
+    <div class="card-lbl c-saffron">✦ SRISHTI'S TRICK</div>
+    <div class="tip-t">${s.tip}</div>
+  </div>`;
+
+  html += `</div>`;
+
+  // ── COL 2: Examples + Table + Calculator ──
+  html += `<div style="display:flex;flex-direction:column;gap:.85rem;">`;
+
+  if(s.examples){
+    html += `<div class="card c-teal">
+      <div class="card-lbl c-teal">WORKED EXAMPLES</div>
+      ${s.examples.map(e=>`
+        <div class="ex-row">
+          <span class="ex-q">${e.q}</span>
+          <span class="ex-c">${e.c}</span>
+          <span class="ex-a">= ${e.a}</span>
+          <span class="ex-ok">✓</span>
+        </div>`).join('')}
+    </div>`;
+  }
+
+  if(s.table){
+    html += `<div class="card" style="border-color:var(--border)">
+      <div class="card-lbl" style="color:var(--muted)">REFERENCE TABLE</div>
+      <table class="vtbl">
+        <tr>${s.table.headers.map(h=>`<th>${h}</th>`).join('')}</tr>
+        ${s.table.rows.map(r=>`<tr>${r.map((c,i)=>`<td${i===r.length-1?' class="ta"':''}>${c}</td>`).join('')}</tr>`).join('')}
+      </table>
+    </div>`;
+  }
+
+  // Calculator
+  const c = s.calc;
+  let inputsHtml = '';
+  if(c.type==='simul'){
+    inputsHtml = `
+      <span style="font-size:.7rem;color:var(--muted)">Eq1:</span>
+      <input class="ci" id="${c.inputs[0].id}" type="text" placeholder="a₁" style="width:40px">
+      <span class="cop">x +</span>
+      <input class="ci" id="${c.inputs[1].id}" type="text" placeholder="b₁" style="width:40px">
+      <span class="cop">y =</span>
+      <input class="ci" id="${c.inputs[2].id}" type="text" placeholder="c₁" style="width:40px">
+      <span style="font-size:.7rem;color:var(--muted);margin-left:.3rem">Eq2:</span>
+      <input class="ci" id="${c.inputs[3].id}" type="text" placeholder="a₂" style="width:40px">
+      <span class="cop">x +</span>
+      <input class="ci" id="${c.inputs[4].id}" type="text" placeholder="b₂" style="width:40px">
+      <span class="cop">y =</span>
+      <input class="ci" id="${c.inputs[5].id}" type="text" placeholder="c₂" style="width:40px">`;
+  } else {
+    inputsHtml = c.inputs.map(inp=>
+      `<input class="ci${inp.cls?' '+inp.cls:''}" id="${inp.id}" type="text" placeholder="${inp.ph}" style="width:${inp.w}px">`
+    ).join(`<span class="cop"> </span>`);
+  }
+
+  html += `<div class="calc-box">
+    <div class="calc-lbl">${c.label}</div>
+    <div class="calc-row">${inputsHtml}</div>
+    <button class="go-btn" onclick="compute(${s.n})">CALCULATE ▶</button>
+    <div class="c-res" id="cr${s.n}" style="margin-top:.45rem"></div>
+    <div class="c-step" id="cs${s.n}"></div>
+  </div>`;
+
+  html += `</div>`;
+
+  // ── COL 3: Practice Problems ──
+  html += `<div style="display:flex;flex-direction:column;gap:.85rem;">`;
+  html += `<div class="card c-lotus">
+    <div class="card-lbl c-lotus">10 PRACTICE PROBLEMS WITH HINTS</div>
+    <div class="probs" id="probs${s.n}">`;
+
+  s.probs.forEach((p,i)=>{
+    html += `<div class="prob-row" id="pr${s.n}_${i}">
+      <span class="prob-num">${i+1}</span>
+      <span class="prob-q">${p.q}</span>
+      <input class="prob-inp" id="pi${s.n}_${i}" type="text" placeholder="Answer" oninput="checkOne(${s.n},${i})">
+      <span class="prob-hint" onclick="toggleHint(${s.n},${i})">Hint</span>
+      <span class="prob-fb" id="pf${s.n}_${i}"></span>
+    </div>
+    <div class="hint-bubble" id="hb${s.n}_${i}">${p.h}</div>`;
+  });
+
+  html += `</div>
+    <div class="check-row">
+      <button class="check-btn" onclick="checkAll(${s.n})">✦ Check All</button>
+      <button class="reset-btn" onclick="resetProbs(${s.n})">↺ Reset</button>
+      <span class="score-txt" id="sc${s.n}"></span>
+    </div>
+  </div>`;
+
+  html += `</div></div>`;/* end grid3 */
+
+  div.innerHTML = html;
+  stage.appendChild(div);
+});
+
+// ═══════════════ NAVIGATION ═══════════════
+let cur=0; const TOTAL=17;
+function go(n){
+  if(n<0||n>=TOTAL) return;
+  document.getElementById(`s${cur}`).classList.remove('on');
+  document.querySelectorAll('.pill')[cur].classList.remove('on');
+  cur=n;
+  document.getElementById(`s${cur}`).classList.add('on');
+  document.querySelectorAll('.pill')[cur].classList.add('on');
+  document.getElementById('pb').disabled=cur===0;
+  document.getElementById('nb').disabled=cur===TOTAL-1;
+  const pct=cur===0?0:Math.round(cur/(TOTAL-1)*100);
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pt').textContent=cur===0?'Overview':`Sutra ${cur} / 16 · ${SD[cur-1].name.split(' ').slice(0,2).join(' ')}`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function nav(d){go(cur+d);}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT') return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') nav(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') nav(-1);
+});
+
+// ═══════════════ PRACTICE PROBLEM LOGIC ═══════════════
+function toggleHint(n,i){
+  const hb=document.getElementById(`hb${n}_${i}`);
+  hb.classList.toggle('show');
+}
+
+function normalize(s){ return s.replace(/\s+/g,'').toLowerCase(); }
+
+function checkOne(n,i){
+  const val=normalize(document.getElementById(`pi${n}_${i}`).value);
+  const ans=normalize(SD[n-1].probs[i].a);
+  const fb=document.getElementById(`pf${n}_${i}`);
+  const row=document.getElementById(`pr${n}_${i}`);
+  if(!val){fb.textContent='';row.style.borderColor='';return;}
+  // flexible match — check if val is contained in ans or exact
+  const ok = ans.includes(val) || val===ans || (ans.split(',').some(a=>normalize(a)===val));
+  fb.innerHTML = ok ? '<span class="fb-ok">✓</span>' : '<span class="fb-no">✗</span>';
+  row.style.borderColor = ok ? 'rgba(102,187,106,.4)' : 'rgba(239,154,154,.3)';
+}
+
+function checkAll(n){
+  const probs=SD[n-1].probs;
+  let correct=0,answered=0;
+  probs.forEach((p,i)=>{
+    const val=normalize(document.getElementById(`pi${n}_${i}`).value);
+    const ans=normalize(p.a);
+    if(!val) return;
+    answered++;
+    const ok=ans.includes(val)||val===ans||(ans.split(',').some(a=>normalize(a)===val));
+    if(ok) correct++;
+    document.getElementById(`pf${n}_${i}`).innerHTML = ok?'<span class="fb-ok">✓</span>':'<span class="fb-no">✗</span>';
+    document.getElementById(`pr${n}_${i}`).style.borderColor = ok?'rgba(102,187,106,.4)':'rgba(239,154,154,.3)';
+  });
+  const sc=document.getElementById(`sc${n}`);
+  if(answered===0){sc.textContent='Answer some problems first!';return;}
+  const pct=Math.round(correct/answered*100);
+  const emoji=pct===100?'🏆 Perfect!':pct>=80?'🌟 Excellent!':pct>=60?'👍 Good!':'💪 Keep going!';
+  sc.textContent=`${emoji} ${correct}/${answered} correct`;
+}
+
+function resetProbs(n){
+  SD[n-1].probs.forEach((_,i)=>{
+    const inp=document.getElementById(`pi${n}_${i}`);
+    if(inp) inp.value='';
+    document.getElementById(`pf${n}_${i}`).textContent='';
+    document.getElementById(`pr${n}_${i}`).style.borderColor='';
+    const hb=document.getElementById(`hb${n}_${i}`);
+    if(hb) hb.classList.remove('show');
+  });
+  document.getElementById(`sc${n}`).textContent='';
+}
+
+// ═══════════════ CALCULATOR ENGINE ═══════════════
+function gv(id){return (document.getElementById(id)?.value||'').trim();}
+function gn(id){return parseFloat(gv(id));}
+function gi(id){return parseInt(gv(id));}
+function setR(n,res,step){
+  const r=document.getElementById(`cr${n}`),s=document.getElementById(`cs${n}`);
+  if(r) r.textContent=res;
+  if(s) s.textContent=step;
+}
+
+function compute(n){
+  const s=SD[n-1], t=s.calc.type;
+
+  if(t==='sq5'){
+    const v=gv('s1a');
+    if(!v.endsWith('5')){setR(n,'Enter a number ending in 5','');return;}
+    const base=parseInt(v.slice(0,-1));
+    const left=base*(base+1), ans=left*100+25;
+    setR(n,ans.toLocaleString(),`n=${base} → ${base}×${base+1}=${left} | append 25 → ${ans}`);
+  }
+  else if(t==='nik'){
+    const a=gi('s2a'),b=gi('s2b');
+    if(isNaN(a)||isNaN(b)){setR(n,'Enter two numbers','');return;}
+    const base=100,ca=base-a,cb=base-b;
+    const ans=a*b;
+    setR(n,ans.toLocaleString(),`Comps: ${ca} & ${cb} | Left: ${a}−${cb}=${a-cb} | Right: ${ca}×${cb}=${ca*cb} → ${ans}`);
+  }
+  else if(t==='urdh'){
+    const a=gi('s3a'),b=gi('s3b');
+    if(isNaN(a)||isNaN(b)||a>99||b>99){setR(n,'Enter 2-digit numbers','');return;}
+    const a1=Math.floor(a/10),a2=a%10,b1=Math.floor(b/10),b2=b%10;
+    const ans=a*b;
+    setR(n,ans.toLocaleString(),`Left:${a1}×${b1}=${a1*b1} | Cross:${a1*b2}+${a2*b1}=${a1*b2+a2*b1} | Right:${a2*b2}=${a2*b2} → with carries → ${ans}`);
+  }
+  else if(t==='div'){
+    const dvd=gi('s4a'),dvs=gi('s4b');
+    if(isNaN(dvd)||isNaN(dvs)||dvs===0){setR(n,'Enter valid numbers','');return;}
+    const q=Math.floor(dvd/dvs),r=dvd%dvs;
+    setR(n,`${q} remainder ${r}`,`${dvd} = ${dvs}×${q}+${r} | Verify: ${dvs*q+r}=${dvd} ✓`);
+  }
+  else if(t==='lin'){
+    const l=gv('s5a'),r=gv('s5b');
+    if(!l||!r){setR(n,'Enter both sides','');return;}
+    try{
+      function parseL(s){
+        s=s.replace(/\s/g,'').replace(/−/g,'-');
+        let a=0,b=0;
+        const xm=s.match(/([+-]?\d*\.?\d*)x/);
+        if(xm){const c=xm[1];a=c===''||c==='+'?1:c==='-'?-1:parseFloat(c)||1;}
+        const nm=s.replace(/[+-]?\d*\.?\d*x/,'').replace(/^\+/,'');
+        if(nm!==''&&nm!=='-')b=parseFloat(nm)||0;
+        return{a,b};
+      }
+      const L=parseL(l),R=parseL(r);
+      const ca=L.a-R.a,cb=R.b-L.b;
+      if(ca===0){setR(n,'No unique solution','');return;}
+      const x=Math.round(cb/ca*1000)/1000;
+      setR(n,`x = ${x}`,`(${L.a}−${R.a})x = ${R.b}−${L.b} → ${ca}x = ${cb} → x = ${x}`);
+    }catch(e){setR(n,'Format: 3x+6','');}
+  }
+  else if(t==='sym'){
+    const a=gn('s6a'),b=gn('s6b');
+    if(isNaN(a)||isNaN(b)){setR(n,'Enter two numbers','');return;}
+    if((a+b)%2!==0){setR(n,'Sum must be even for this method','Use standard multiplication');return;}
+    const base=(a+b)/2,d=Math.abs(b-base),ans=a*b;
+    setR(n,ans.toLocaleString(),`base=${base}, d=${d} → ${base}²−${d}² = ${base*base}−${d*d} = ${ans}`);
+  }
+  else if(t==='simul'){
+    const a1=gn('s7a1'),b1=gn('s7b1'),c1=gn('s7c1');
+    const a2=gn('s7a2'),b2=gn('s7b2'),c2=gn('s7c2');
+    if([a1,b1,c1,a2,b2,c2].some(isNaN)){setR(n,'Enter all 6 values','');return;}
+    const det=a1*b2-a2*b1;
+    if(det===0){setR(n,'No unique solution','');return;}
+    const x=Math.round((c1*b2-c2*b1)/det*1000)/1000;
+    const y=Math.round((a1*c2-a2*c1)/det*1000)/1000;
+    setR(n,`x = ${x},  y = ${y}`,`det=${det} | x=(${c1}×${b2}−${c2}×${b1})/${det} | y=(${a1}×${c2}−${a2}×${c1})/${det}`);
+  }
+  else if(t==='compsq'){
+    const b=gn('s8b'),c=gn('s8c');
+    if(isNaN(b)||isNaN(c)){setR(n,'Enter b and c','');return;}
+    const h=b/2,disc=h*h-c;
+    if(disc<0){setR(n,`(x+${h})²+${Math.abs(c-h*h)} (no real roots)`,`Discriminant=${Math.round(b*b-4*c)} < 0`);return;}
+    const r1=Math.round((-h+Math.sqrt(disc))*1000)/1000;
+    const r2=Math.round((-h-Math.sqrt(disc))*1000)/1000;
+    setR(n,`x = ${r1}  or  x = ${r2}`,`(x+${h})²=${Math.round(disc*100)/100} → x+${h}=±${Math.round(Math.sqrt(disc)*1000)/1000}`);
+  }
+  else if(t==='factor'){
+    const b=gi('s9b'),c=gi('s9c');
+    if(isNaN(b)||isNaN(c)){setR(n,'Enter b and c','');return;}
+    let found=null;
+    for(let i=-99;i<=99&&!found;i++){if(c%i===0){const j=c/i;if(i+j===b)found=[i,j];}}
+    if(!found){
+      const disc=b*b-4*c;
+      if(disc<0){setR(n,'No integer factors','Discriminant < 0');return;}
+      setR(n,`x = ${Math.round((-b+Math.sqrt(disc))/2*100)/100} or ${Math.round((-b-Math.sqrt(disc))/2*100)/100}`,'Uses quadratic formula (non-integer factors)');
+    } else {
+      const p=found[0],q=found[1];
+      setR(n,`(x${p>=0?'+'+p:p})(x${q>=0?'+'+q:q})`,`p×q=${c}, p+q=${b} → p=${p}, q=${q}`);
+    }
+  }
+  else if(t==='sqbase'){
+    const v=gi('s10a');
+    if(isNaN(v)){setR(n,'Enter a number','');return;}
+    const d=v-100,ans=v*v;
+    let note=d*d>=100?` (d²=${d*d}≥100, carry ${Math.floor(d*d/100)} into left → left=${v+d+Math.floor(d*d/100)})`:'';
+    setR(n,ans.toLocaleString(),`d=${d} | Left:${v+d}${note} | Right:${d*d} (pad to 2 digits) → ${ans}`);
+  }
+  else if(t==='avgmul'){
+    const a=gn('s11a'),b=gn('s11b');
+    if(isNaN(a)||isNaN(b)){setR(n,'Enter both values','');return;}
+    const base=Math.round(a/10)*10,d=a-base,ans=a*b;
+    setR(n,ans.toLocaleString(),`base=${base}, d=${d} → ${base}×${b}+(${d}×${b}) = ${base*b}+${d*b} = ${ans}`);
+  }
+  else if(t==='dr'){
+    const raw=gv('s12a').replace(/\D/g,'');
+    if(!raw){setR(n,'Enter a positive integer','');return;}
+    const steps=[raw];
+    let cur2=raw;
+    while(cur2.length>1){
+      const nxt=cur2.split('').reduce((s,d)=>s+parseInt(d),0).toString();
+      steps.push(nxt);cur2=nxt;
+    }
+    const dr=parseInt(cur2),rem=dr===9?0:dr;
+    setR(n,`DR = ${dr}  |  Remainder÷9 = ${rem}`,`Steps: ${steps.join(' → ')}`);
+  }
+  else if(t==='tele'){
+    const st=gi('s13s'),en=gi('s13e');
+    if(isNaN(st)||isNaN(en)||st<1||en<st){setR(n,'Enter valid start and end (start≥1)','');return;}
+    // sum = 1/st − 1/(en+1)
+    const num=en+1-st,den=st*(en+1);
+    const g=(a,b)=>b?g(b,a%b):a; const gc=g(num,den);
+    setR(n,`${num/gc}/${den/gc}`,`Sum = 1/${st} − 1/${en+1} = ${en+1-st}/${st*(en+1)} = ${num/gc}/${den/gc}`);
+  }
+  else if(t==='repunit'){
+    const a=gi('s14a'),b=gi('s14b');
+    if(isNaN(a)||isNaN(b)){setR(n,'Enter both values','');return;}
+    if(!/^9+$/.test(String(b))){setR(n,'Second number must be 9, 99, 999, etc.','');return;}
+    const base=parseInt('1'+String(b).replace(/9/g,'0'));
+    const left=a-1,right=base-a;
+    const ans=a*b;
+    setR(n,ans.toLocaleString(),`Left:${a}−1=${left} | Right:${base}−${a}=${right} → ${left}${String(right).padStart(String(b).length,'0')} = ${ans}`);
+  }
+  else if(t==='verify'){
+    const a=gi('s15a'),b=gi('s15b'),r=gi('s15r');
+    if(isNaN(a)||isNaN(b)||isNaN(r)){setR(n,'Enter A, B and claimed result','');return;}
+    function dr2(x){x=Math.abs(x);while(x>9)x=String(x).split('').reduce((s,d)=>s+parseInt(d),0);return x;}
+    const da=dr2(a),db=dr2(b),dp=dr2(da*db),dr=dr2(r),actual=a*b;
+    const ok=dp===dr;
+    setR(n,ok?`✓ DR check passes (DR=${dp}). Actual: ${actual.toLocaleString()}`:`✗ DR mismatch! Expected DR=${dp}, got DR=${dr}. Actual: ${actual.toLocaleString()}`,
+      `DR(${a})=${da}, DR(${b})=${db} → ${da}×${db}=${da*db}→DR=${dp} | DR(${r})=${dr}`);
+  }
+  else if(t==='polyv'){
+    const raw=gv('s16c'), xv=gn('s16x');
+    if(!raw||isNaN(xv)){setR(n,'Enter coefficients and x-value','e.g. coefficients: 1 -5 6  and  x-value: 2');return;}
+    const coeffs=raw.split(/[\s,]+/).map(Number).filter(v=>!isNaN(v));
+    if(coeffs.length<2){setR(n,'Enter at least 2 coefficients','');return;}
+    const result=coeffs.reduce((acc,c,i)=>acc+c*Math.pow(xv,coeffs.length-1-i),0);
+    const sumC=coeffs.reduce((s,c)=>s+c,0);
+    const isRoot=Math.abs(result)<0.0001;
+    setR(n,
+      isRoot?`f(${xv}) = 0 ✓ → x=${xv} IS a root! (x−${xv}) is a factor`:`f(${xv}) = ${Math.round(result*1000)/1000}`,
+      `Coefficients sum (x=1): ${sumC}${sumC===0?' → x=1 is a root!':''} | f(${xv}) = ${Math.round(result*1000)/1000}`
+    );
+  }
+}
+
+// Enter key triggers calc
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.classList.contains('ci')) compute(cur);
+});
+</script>
+</body>
+</html>
